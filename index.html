@@ -73,7 +73,7 @@
 
     .personal-title {
       margin: -4px 0 14px;
-      color: var(--accent);
+      color: var(--muted);
       font-size: 16px;
       font-weight: 700;
     }
@@ -412,7 +412,25 @@
       background: var(--soft);
     }
 
-    .education-school { color: var(--ink); font-weight: 700; }
+    .education-school {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .school-tag {
+      padding: 1px 6px;
+      border: 1px solid #e4e7ec;
+      border-radius: 4px;
+      color: #98a2b3;
+      background: #f2f4f7;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
     .education-degree, .education-date { color: var(--muted); }
     .education-date { white-space: nowrap; }
 
@@ -622,7 +640,7 @@
           </ul>
           <div class="media-section">
             <p class="media-title">项目展示</p>
-            <img class="media-asset ratio-4-3" src="assets/profile/charging-station.png" alt="远景零碳超充 App 项目展示" />
+            <img class="media-asset ratio-4-3" src="assets/profile/charging-station.jpg" alt="远景零碳超充 App 项目展示" />
           </div>
         </article>
       </div>
@@ -631,8 +649,8 @@
     <section class="section" id="education">
       <div class="section-heading"><h2>教育背景</h2></div>
       <div class="education-list">
-        <div class="education-row"><span class="education-school">东南大学</span><span class="education-degree">硕士｜设计学</span><span class="education-date">2016—2019</span></div>
-        <div class="education-row"><span class="education-school">东南大学</span><span class="education-degree">学士｜工业工程</span><span class="education-date">2012—2016</span></div>
+        <div class="education-row"><span class="education-school">东南大学<span class="school-tag">985</span></span><span class="education-degree">硕士｜设计学</span><span class="education-date">2016—2019</span></div>
+        <div class="education-row"><span class="education-school">东南大学<span class="school-tag">985</span></span><span class="education-degree">学士｜工业工程</span><span class="education-date">2012—2016</span></div>
       </div>
     </section>
   </main>
