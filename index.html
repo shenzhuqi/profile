@@ -433,12 +433,18 @@
         border-radius: 12px;
       }
 
-      .hero { grid-template-columns: 1fr 105px; gap: 18px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 105px; gap: 18px; }
       .hero h1 { font-size: 34px; }
       .section { margin-top: 28px; }
       .experience-card { grid-template-columns: 1fr; gap: 3px; }
       .date { white-space: normal; }
       .project { padding: 20px 18px; }
+      .project-title-row h3 {
+        flex-basis: 100%;
+        font-size: 17px;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
       .project-tags { justify-content: flex-start; }
       .demo-link-list { grid-template-columns: 1fr; }
       .media-grid.two-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -447,8 +453,18 @@
     }
 
     @media (max-width: 430px) {
-      .hero { grid-template-columns: 1fr; }
-      .photo-slot { width: 112px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 96px;
+        gap: 12px;
+        align-items: start;
+      }
+      .hero h1 { font-size: 31px; }
+      .contact-list { gap: 4px 12px; }
+      .photo-slot { width: 100%; }
+      .project-title-row h3 {
+        font-size: clamp(12px, 3.85vw, 15px);
+        letter-spacing: -0.045em;
+      }
       .media-grid.two-portrait { grid-template-columns: 1fr; }
     }
 
@@ -533,11 +549,11 @@
           <div class="media-section">
             <p class="media-title">项目展示</p>
             <div class="media-grid two-portrait">
-              <video class="media-asset ratio-3-4" controls playsinline preload="metadata" aria-label="AI 语音笔记展示视频一">
+              <video class="media-asset ratio-3-4" controls playsinline preload="metadata" poster="assets/profile/ai-voice-note-01-poster.png" aria-label="AI 语音笔记展示视频一">
                 <source src="assets/profile/ai-voice-note-01.mp4" type="video/mp4" />
                 当前浏览器不支持视频播放。
               </video>
-              <video class="media-asset ratio-3-4" controls playsinline preload="metadata" aria-label="AI 语音笔记展示视频二">
+              <video class="media-asset ratio-3-4" controls playsinline preload="metadata" poster="assets/profile/ai-voice-note-02-poster.png" aria-label="AI 语音笔记展示视频二">
                 <source src="assets/profile/ai-voice-note-02.mp4" type="video/mp4" />
                 当前浏览器不支持视频播放。
               </video>
@@ -564,7 +580,7 @@
           </ul>
           <div class="media-section">
             <p class="media-title">项目展示</p>
-            <video class="media-asset ratio-9-16" controls playsinline preload="metadata" aria-label="笔记 Agent 展示视频">
+            <video class="media-asset ratio-9-16" controls playsinline preload="metadata" poster="assets/profile/note-agent-poster.png" aria-label="笔记 Agent 展示视频">
               <source src="assets/profile/note-agent.mp4" type="video/mp4" />
               当前浏览器不支持视频播放。
             </video>
